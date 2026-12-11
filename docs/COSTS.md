@@ -48,7 +48,7 @@ Source: [render.com/docs/free](https://render.com/docs/free), [Instance types](h
 **How Slotted stays inside it**
 
 - Staging and production are two free services, so they share 750 hours, and the workspace's two other Free services use the same 750 ([Accounts](#accounts)). All of them sleep when idle, so real usage is far lower than 4 × 720 hours: the other two used under 6 hours in the first half of November.
-- The scheduled cleanup job wakes the API, and each wake keeps it up for about 15 minutes. Production runs the job hourly (about 24 × 15 min = 6 hours a day, ~180 hours a month). Staging runs it twice a day. Together with demo traffic this leaves a wide margin.
+- The scheduled cleanup job wakes the API, and each wake keeps it up for about 15 minutes. Production runs the job hourly (at most 24 × 15 min = 6 hours a day, ~180 hours a month; GitHub actually ran 1 to 4 a day in late 2026, so far less). Staging runs it twice a day. Together with demo traffic this leaves a wide margin.
 - The JVM is tuned for 512 MB (small heap, Serial GC, limited thread pools), and startup is kept lean so cold starts stay short. Details come in Phase 4.
 - Correctness never depends on the server being awake: see [ADR-0004](adr/0004-lazy-evaluation-of-time-based-rules.md).
 
