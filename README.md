@@ -16,6 +16,7 @@ Key features: conflict-free booking under concurrency, recurring bookings, a wai
 | [API contract](docs/api/openapi.yaml) | OpenAPI 3.1 definition, with [error codes](docs/api/errors.md) |
 | [Decision records](docs/adr/README.md) | Why: exclusion constraint vs locking, auth, time zones, lazy evaluation on a sleeping server |
 | [Costs](docs/COSTS.md) | Free-tier limits of every service and how the design stays inside them |
+| [Deployment](docs/DEPLOYMENT.md) | Where staging and production run, settings and secrets, releases, rollback and backups |
 
 Stack: Spring Boot 3 (Java 21), PostgreSQL with Flyway, Spring Security with JWT, React + TypeScript (Vite) with TanStack Query. Everything runs on free tiers ([`docs/COSTS.md`](docs/COSTS.md)).
 

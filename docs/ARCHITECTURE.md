@@ -239,7 +239,7 @@ flowchart LR
     outbox -- "after commit, and retried by sweep" --> brevo
 ```
 
-The workflow is `.github/workflows/sweep.yml`. It needs the `API_URL` repository variable and the `MAINTENANCE_KEY` secret, set when the API is deployed in Phase 4; until then each run finds them missing and does nothing.
+The workflow is `.github/workflows/sweep.yml`. It sweeps production hourly and staging twice a day, each with its own key (repository secrets `MAINTENANCE_KEY_PRODUCTION` and `MAINTENANCE_KEY_STAGING`, matching `MAINTENANCE_KEY` on each API). An environment without its key is skipped with a warning. Setup and the real run rate are in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 If the sweep is late or never runs, every answer the API gives is still correct; only no-show emails and database bookkeeping wait. Full reasoning and the failure table are in [ADR-0004](adr/0004-lazy-evaluation-of-time-based-rules.md).
 
@@ -282,7 +282,7 @@ flowchart LR
 - Staging and production are separate Vercel projects, so each has its own fixed address for CORS. Vercel does not build from Git; only the workflow deploys, so production web cannot change without a release.
 - A Render deploy hook does not change the image saved in the service's settings. The production service is set to the `production` image tag, which moves only after a working production deploy, so changing a setting there redeploys the released build and not `main`.
 - Swagger UI is not part of the API yet.
-- Details, secrets and rollback steps come in `docs/DEPLOYMENT.md` (Phase 4).
+- Hosts, settings, secrets, releases and rollback are in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## 9. Cross-cutting concerns
 
